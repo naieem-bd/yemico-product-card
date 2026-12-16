@@ -26,8 +26,8 @@ it("shows the product details on the card", () => {
     "Quality",
     "Origin",
     "Prepare",
-    "Add to cart",
-    "Buy now",
+    "Add to cart, Gooseberry",
+    "Buy now, Gooseberry",
   ]) {
     expect(card.getByRole("button", { name })).toBeInTheDocument();
   }

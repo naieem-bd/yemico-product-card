@@ -1,12 +1,5 @@
-import { IconButton } from "@/components/ui/IconButton";
-import {
-  BowlIcon,
-  FarmerIcon,
-  HeartIcon,
-  MedalIcon,
-  PinIcon,
-  StarIcon,
-} from "@/components/ui/icons";
+import { BowlIcon, FarmerIcon, MedalIcon, PinIcon, StarIcon } from "@/components/ui/icons";
+import { FavoriteButton } from "@/features/favorites/components/FavoriteButton";
 import {
   InfoPanelButton,
   InfoPanelIconButton,
@@ -40,15 +33,7 @@ export function ProductCard({ product }: { product: Product }) {
             <h2 className="text-[21px] leading-[1.15] font-bold tracking-[-0.01em]">{name}</h2>
             <span className="block text-sm leading-tight">{`Min order ${MIN_QUANTITY} KG`}</span>
           </div>
-          {/* Favorites give this button its behavior. */}
-          <IconButton
-            size="md"
-            label={`Add ${name} to favorites`}
-            aria-pressed={false}
-            className="bg-surface"
-          >
-            <HeartIcon />
-          </IconButton>
+          <FavoriteButton productId={id} productName={name} />
         </div>
 
         <InfoPanelStage
@@ -100,7 +85,7 @@ export function ProductCard({ product }: { product: Product }) {
           </InfoPanelButton>
         </div>
 
-        <PurchaseBox productName={name} pricePerKg={product.pricePerKg} />
+        <PurchaseBox productId={id} productName={name} pricePerKg={product.pricePerKg} />
       </InfoPanelProvider>
     </article>
   );

@@ -1,10 +1,10 @@
 import { z } from "zod";
+import { PRODUCT_ID_PATTERN } from "@/lib/constants";
 
 const text = z.string().trim().min(1);
 
 const productSchema = z.object({
-  // Ids end up in URLs and localStorage, so they stay plain lowercase slugs.
-  id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+  id: z.string().regex(PRODUCT_ID_PATTERN),
   name: text,
   /** Whole taka. */
   pricePerKg: z.int().positive(),

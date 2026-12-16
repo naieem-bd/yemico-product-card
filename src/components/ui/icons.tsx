@@ -33,9 +33,9 @@ export function PlusIcon() {
   );
 }
 
-export function CloseIcon() {
+export function CloseIcon({ size = 20 }: { size?: number }) {
   return (
-    <Icon width="20" height="20">
+    <Icon width={size} height={size}>
       <path d="M6 6l12 12M18 6 6 18" />
     </Icon>
   );
@@ -49,9 +49,9 @@ export function ShareIcon() {
   );
 }
 
-export function HeartIcon() {
+export function HeartIcon({ filled }: { filled: boolean }) {
   return (
-    <Icon width="22" height="22">
+    <Icon width="22" height="22" fill={filled ? "currentColor" : "none"}>
       <path d="M12 20.3S3.5 15.3 3.5 9.3A4.6 4.6 0 0 1 12 6.9a4.6 4.6 0 0 1 8.5 2.4c0 6-8.5 11-8.5 11z" />
     </Icon>
   );
@@ -95,6 +95,24 @@ export function BowlIcon() {
   return (
     <Icon>
       <path d="M3.5 11h17a8.5 8.5 0 0 1-5.5 8H9a8.5 8.5 0 0 1-5.5-8zM9 7.5c-1-1.5 1-2.5 0-4M14 7.5c-1-1.5 1-2.5 0-4" />
+    </Icon>
+  );
+}
+
+export function CartIcon() {
+  return (
+    <Icon width="20" height="20">
+      <path d="M3 4h2.5l2.3 11h10l2.2-8H6.3" />
+      <circle cx="9" cy="19.5" r="1.4" />
+      <circle cx="17" cy="19.5" r="1.4" />
+    </Icon>
+  );
+}
+
+export function BasketIcon() {
+  return (
+    <Icon width="96" height="84" viewBox="0 0 96 84" strokeWidth="3" className="text-leaf">
+      <path d="M6 34h84l-9 44H15zM26 34 40 8M70 34 56 8M34 46v20M48 46v20M62 46v20" />
     </Icon>
   );
 }
