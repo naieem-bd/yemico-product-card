@@ -3,6 +3,7 @@ import type { ComponentProps } from "react";
 const variants = {
   primary: "bg-leaf text-surface",
   secondary: "bg-surface text-leaf",
+  active: "bg-soft-active text-ink",
 };
 
 type ButtonProps = Omit<ComponentProps<"button">, "type" | "className"> & {

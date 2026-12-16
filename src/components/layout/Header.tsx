@@ -1,6 +1,10 @@
 import Link from "next/link";
+import { CartButton } from "@/features/cart/components/CartButton";
+import { getProducts } from "@/features/products/api";
 
-export function Header() {
+export async function Header() {
+  const products = await getProducts();
+
   return (
     <header className="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-4 px-[clamp(16px,4vw,40px)] pt-[18px] pb-2.5">
       <Link
@@ -10,6 +14,10 @@ export function Header() {
       >
         yemico
       </Link>
+      {/* Only what the cart shows, because all of it is sent to the browser. */}
+      <CartButton
+        products={products.map(({ id, name, pricePerKg }) => ({ id, name, pricePerKg }))}
+      />
     </header>
   );
 }

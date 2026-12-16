@@ -1,16 +1,17 @@
 # Yemico product card
 
-A small shop demo built around one reusable product card for fresh produce. It will grow to include a
-cart and a demo checkout. No real orders are taken.
+A small shop demo built around one reusable product card for fresh produce, with a cart and favorites.
+A demo checkout comes next. No real orders are taken.
 
-The home page shows five product cards. The favorite, "Add to cart" and "Buy now" buttons have their final
-look but do nothing yet: the cart, favorites and checkout come next.
+The home page shows five product cards. "Buy now" does nothing yet, and "Go to checkout" in the cart leads
+to the "Page not found" page until the checkout exists.
 
 ## Stack
 
 - Next.js 16 (App Router) and React 19
 - TypeScript 6 in strict mode
 - Tailwind CSS 4
+- Zustand 5 for the cart and favorites
 - Zod 4 for validation
 - ESLint 9 and Prettier
 - Vitest and Testing Library
@@ -35,15 +36,35 @@ Each card has:
 - A fruit that turns by dragging, by touch or with the slider, which also works with the arrow keys.
 - Four info panels (producer, quality, origin and prepare). One is open at a time, and Escape closes it.
 - A quantity from 1 to 99 KG, with a total that follows it.
+- A favorite button.
 - A share button. It opens the device share menu, or copies a link to the card such as `/#orange`.
 
-The frame, name, rating and Organic label are Server Components. The viewer, panels, share button and
-quantity are small Client Components in `src/features/products/components`. Each viewer keeps its own
+The frame, name, rating and Organic label are Server Components. The viewer, panels,
+quantity, share and favorite buttons are small Client Components. Each viewer keeps its own
 angle, so turning one fruit does not render anything else.
 
 The fruits are SVG drawings, not photos. `drawFruit.ts` calculates the shapes, and `fruitStyles.ts` holds the
 colors and settings for each product id. A product without settings gets a neutral fruit, so to give a new
 product its own look, add its id there.
+
+## Cart and favorites
+
+- "Add to cart" adds the quantity on the card and opens the cart drawer. After that, the card and the cart
+  always show the same quantity.
+- The badge counts different products, not kilograms.
+- Delivery is 60 taka per order. An empty cart has no delivery charge.
+
+There are two Zustand stores, `src/features/cart/store.ts` and `src/features/favorites/store.ts`. The cart
+saves only a quantity per product id, and favorites save only ids. Names and prices always come from
+`getProducts()`: the header reads it on the server and passes the id, name and price of each product to the
+cart. A saved product that is no longer sold is left out of the lines, the badge and the total.
+
+Both stores are saved in `localStorage` with a version number. Saved data is checked when it loads: invalid
+entries are dropped, valid ones stay, and data from another version is ignored. If storage is blocked or full,
+everything still works until the page is closed. Open tabs do not update each other.
+
+The calculations are plain functions in `src/features/cart/cart.ts`. The drawer uses the native `<dialog>`
+element, and its code is downloaded only when someone is about to open it.
 
 ## Product data
 
