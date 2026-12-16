@@ -3,8 +3,8 @@
 A small shop demo built around one reusable product card for fresh produce. It will grow to include a
 cart and a demo checkout. No real orders are taken.
 
-So far the project has its foundation (design tokens, header, error pages and quality checks) and its
-product data. The home page shows the products as a plain list until the cards are built.
+The home page shows five product cards. The favorite, "Add to cart" and "Buy now" buttons have their final
+look but do nothing yet: the cart, favorites and checkout come next.
 
 ## Stack
 
@@ -27,6 +27,23 @@ npm run dev
 Then open http://localhost:3000.
 
 The first build downloads the Anek Bangla font from Google Fonts, so it needs an internet connection.
+
+## Product card
+
+Each card has:
+
+- A fruit that turns by dragging, by touch or with the slider, which also works with the arrow keys.
+- Four info panels (producer, quality, origin and prepare). One is open at a time, and Escape closes it.
+- A quantity from 1 to 99 KG, with a total that follows it.
+- A share button. It opens the device share menu, or copies a link to the card such as `/#orange`.
+
+The frame, name, rating and Organic label are Server Components. The viewer, panels, share button and
+quantity are small Client Components in `src/features/products/components`. Each viewer keeps its own
+angle, so turning one fruit does not render anything else.
+
+The fruits are SVG drawings, not photos. `drawFruit.ts` calculates the shapes, and `fruitStyles.ts` holds the
+colors and settings for each product id. A product without settings gets a neutral fruit, so to give a new
+product its own look, add its id there.
 
 ## Product data
 
