@@ -1,0 +1,4 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "ignoreCommand": "[ \"$(git diff --name-only --no-renames \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD)\" = data/products.json ]"
+}
