@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Next.js and builds
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# Tests
+coverage/
+test-results/
+playwright-report/
+blob-report/
+
+# Environment and secrets
+.env*
+!.env.example
+*.pem
+
+# Vercel
+.vercel/
+
+# Logs, editors and system files
+npm-debug.log*
+.DS_Store
+Thumbs.db
