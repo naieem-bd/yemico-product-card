@@ -4,7 +4,7 @@ import { productIdSchema, quantitySchema } from "@/features/cart/schema";
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
-export type CheckoutRequest =
+type CheckoutRequest =
   | { type: "cart" }
   | { type: "buy-now"; product: CartProduct; quantity: number }
   | { type: "nothing" };

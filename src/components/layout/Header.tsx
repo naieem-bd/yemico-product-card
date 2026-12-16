@@ -10,7 +10,7 @@ export async function Header() {
       <Link
         href="/"
         aria-label="Yemico, back to products"
-        className="inline-flex min-h-11 items-center text-[28px] font-extrabold tracking-[-0.02em] text-leaf"
+        className="inline-flex min-h-11 items-center text-[28px] font-extrabold tracking-[-0.02em] text-leaf hover:text-leaf-hover active:text-leaf-pressed"
       >
         yemico
       </Link>

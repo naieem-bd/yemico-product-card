@@ -2,9 +2,9 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 
 const variants = {
-  primary: "bg-leaf text-surface",
-  secondary: "bg-surface text-leaf",
-  active: "bg-soft-active text-ink",
+  primary: "bg-leaf text-surface hover:bg-leaf-hover active:bg-leaf-pressed",
+  secondary: "bg-surface text-leaf hover:bg-soft active:bg-soft-active",
+  active: "bg-soft-active text-ink hover:bg-line active:bg-line-pressed",
 };
 
 /** 38px high, with an invisible tap area of 44px. */

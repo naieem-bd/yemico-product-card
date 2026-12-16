@@ -67,7 +67,12 @@ export function Drawer({ title, closeLabel, onClose, children }: DrawerProps) {
           <h2 id={titleId} className="text-2xl leading-[1.45] font-bold tracking-[-0.01em]">
             {title}
           </h2>
-          <IconButton size="lg" label={closeLabel} onClick={onClose}>
+          <IconButton
+            size="lg"
+            label={closeLabel}
+            onClick={onClose}
+            className="hover:bg-soft active:bg-soft-active"
+          >
             <CloseIcon size={24} />
           </IconButton>
         </div>

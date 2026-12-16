@@ -14,7 +14,7 @@ import { CloseIcon } from "@/components/ui/icons";
 
 type PanelName = "producer" | "quality" | "origin" | "prepare";
 
-export type PanelContent = {
+type PanelContent = {
   title: string;
   text: string;
   details?: { label: string; value: string }[];
@@ -85,7 +85,7 @@ export function InfoPanelButton({ panel, children }: InfoPanelButtonProps) {
     <button
       type="button"
       {...usePanelButton(panel)}
-      className="relative flex min-h-[34px] items-center justify-center gap-[5px] rounded-button bg-surface px-1 text-[15px] font-semibold before:absolute before:inset-x-0 before:-inset-y-[5px] aria-expanded:bg-ink aria-expanded:text-surface"
+      className="relative flex min-h-[34px] items-center justify-center gap-[5px] rounded-button bg-surface px-1 text-[15px] font-semibold before:absolute before:inset-x-0 before:-inset-y-[5px] not-aria-expanded:hover:bg-soft not-aria-expanded:active:bg-soft-active aria-expanded:bg-ink aria-expanded:text-surface aria-expanded:hover:bg-leaf-pressed aria-expanded:active:bg-leaf-hover"
     >
       {children}
     </button>
@@ -98,7 +98,12 @@ export function InfoPanelIconButton({
   children,
 }: InfoPanelButtonProps & { label: string }) {
   return (
-    <IconButton size="md" label={label} className="bg-surface text-leaf" {...usePanelButton(panel)}>
+    <IconButton
+      size="md"
+      label={label}
+      className="bg-surface text-leaf hover:bg-soft active:bg-soft-active"
+      {...usePanelButton(panel)}
+    >
       {children}
     </IconButton>
   );
@@ -132,7 +137,7 @@ export function InfoPanelStage({ panels, viewer, children }: InfoPanelStageProps
               size="lg"
               label="Close"
               onClick={close}
-              className="focus-visible:-outline-offset-4 focus-visible:outline-surface"
+              className="hover:bg-leaf-pressed focus-visible:-outline-offset-4 focus-visible:outline-surface active:bg-leaf-hover"
             >
               <CloseIcon />
             </IconButton>

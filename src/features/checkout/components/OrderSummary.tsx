@@ -67,7 +67,7 @@ export function OrderSummary({ lines, ready, sending, problem, formId }: OrderSu
         form={formId}
         disabled={!ready}
         aria-disabled={sending}
-        className="min-h-[42px] rounded-button bg-leaf text-lg font-bold text-surface aria-disabled:cursor-default"
+        className="min-h-[42px] rounded-button bg-leaf text-lg font-bold text-surface not-disabled:not-aria-disabled:hover:bg-leaf-hover not-disabled:not-aria-disabled:active:bg-leaf-pressed aria-disabled:cursor-default"
       >
         {sending ? "Placing order…" : "Place order"}
       </button>

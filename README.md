@@ -11,7 +11,7 @@ checkout. No real orders are taken.
 - Zustand 5 for the cart and favorites
 - Zod 4 for validation
 - ESLint 9 and Prettier
-- Vitest and Testing Library
+- Vitest and Testing Library for unit tests, Playwright and axe for end-to-end tests
 
 ## Setup
 
@@ -96,8 +96,8 @@ key that makes sure that the same order is saved only once.
 
 ## Product data
 
-`getProducts()` and `getProductById()` in `src/features/products/api.ts` are the only way to read
-products, and they run on the server only. They work like this:
+`getProducts()` in `src/features/products/api.ts` is the only way to read products, and it runs on the
+server only. It works like this:
 
 1. If `PRODUCTS_API_URL` is set, fetch it. The API has 5 seconds to answer, and its response is cached
    for an hour under the tag `products`.
@@ -117,6 +117,69 @@ refreshes at most once an hour (ISR). Prices are whole taka.
 To set it locally, copy `.env.example` to `.env.local`. Set it before `npm run build`, because the home
 page is first generated during the build.
 
+## Security headers
+
+`next.config.ts` sends these headers with every response:
+
+| Header                    | What it does                                                                        |
+| ------------------------- | ----------------------------------------------------------------------------------- |
+| `Content-Security-Policy` | Allows only files and requests of this site. Blocks frames, plugins and `<base>`.   |
+| `X-Frame-Options`         | Blocks frames in old browsers too.                                                  |
+| `X-Content-Type-Options`  | Stops browsers from guessing file types.                                            |
+| `Referrer-Policy`         | Tells other sites only the domain, so never the product or quantity in the address. |
+| `Permissions-Policy`      | Turns off the camera, microphone, location, payment and USB.                        |
+
+`X-Powered-By` is turned off.
+
+**The trade-off:** scripts are allowed with `'unsafe-inline'`, because Next.js puts the data of each page in
+inline scripts. The strict alternative is a nonce, but that makes every page dynamic and would end ISR for the
+home page. So the policy alone does not stop an injected inline script. React escapes all text and the code has
+no `dangerouslySetInnerHTML`, which is what prevents one. The policy does stop scripts from other sites, and
+blocks sending data to them in the background. Inline styles are not allowed.
+
+Only `npm run dev` also allows `'unsafe-eval'` and inline styles, for the error messages of React and Next.js.
+
+If products ever get photos from another site, add that site to `img-src`.
+
+## End-to-end tests
+
+Install the browsers once, then run the tests:
+
+```bash
+npx playwright install chromium webkit
+npm run test:e2e
+```
+
+Playwright builds the site and starts it on port 3100, always with the bundled products. The tests are in
+`tests/` and run in desktop Chromium and in phone-sized Chromium and WebKit. They cover the cart, both ways to
+order, the card, the security headers and accessibility. The layout tests, from 320 to 1440px and at 200% zoom,
+and the order with only the keyboard run in desktop Chromium.
+
+Every test also fails on a console error, a hydration problem or a violation of the security policy.
+
+## Measured results
+
+Lighthouse 12.8.2 against the production build on a laptop, 16 December 2026. Each number is the median of three
+runs.
+
+| Page                 | Device  | Performance | Accessibility | Best practices | SEO | LCP   | CLS | Blocking time |
+| -------------------- | ------- | ----------- | ------------- | -------------- | --- | ----- | --- | ------------- |
+| `/`                  | Mobile  | 92          | 100           | 100            | 100 | 3.3 s | 0   | 38 ms         |
+| `/`                  | Desktop | 100         | 100           | 100            | 100 | 0.7 s | 0   | 0 ms          |
+| `/checkout`, empty   | Mobile  | 91          | 100           | 100            | 60  | 3.5 s | 0   | 39 ms         |
+| `/checkout`, empty   | Desktop | 100         | 100           | 100            | 60  | 0.7 s | 0   | 0 ms          |
+| `/checkout`, Buy now | Mobile  | 92          | 100           | 100            | 60  | 3.3 s | 0   | 109 ms        |
+| `/checkout`, Buy now | Desktop | 100         | 100           | 100            | 60  | 0.6 s | 0   | 0 ms          |
+
+- **The mobile score misses its target of 95, and mobile LCP its target of 2.5 seconds.** These are Lighthouse's
+  default, calculated numbers for a slow phone. When Lighthouse really slows down the connection and processor,
+  LCP on `/` is 1.8 seconds.
+- The fonts are half of the download: 195 of 392 KB. The Bengali file alone is 153 KB, and the page needs it only
+  for the `৳` sign. Loading it later did not make `/` or Buy now faster, so it stays as it was.
+- The SEO score of `/checkout` is low on purpose: the page asks search engines not to list it.
+- Lighthouse cannot measure INP. In a separate test of the panels, slider and cart, with the processor slowed down
+  four times, the slowest interaction took 40 ms.
+
 ## Scripts
 
 | Script                 | What it does                                           |
@@ -129,6 +192,8 @@ page is first generated during the build.
 | `npm run format`       | Formats every file with Prettier                       |
 | `npm run format:check` | Checks formatting without changing files               |
 | `npm test`             | Runs the unit tests                                    |
+| `npm run test:e2e`     | Builds the site and runs the end-to-end tests          |
 | `npm run check`        | Runs formatting, lint, types, tests and build in order |
 
-GitHub Actions runs `npm run check` on every pull request and on every push to `main`.
+GitHub Actions runs `npm run check` and `npm run test:e2e` as two separate jobs, on every pull request and on every
+push to `main`. If an end-to-end test fails, its report is attached to the run.

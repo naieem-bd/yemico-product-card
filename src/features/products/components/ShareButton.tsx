@@ -61,7 +61,7 @@ export function ShareButton({ productId, productName }: ShareButtonProps) {
         size="lg"
         label={`Share ${productName}`}
         onClick={handleClick}
-        className="absolute top-0 right-0.5 focus-visible:-outline-offset-4"
+        className="absolute top-0 right-0.5 hover:bg-soft focus-visible:-outline-offset-4 active:bg-soft-active"
       >
         <ShareIcon />
       </IconButton>
