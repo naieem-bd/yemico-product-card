@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #eaf1df;
+  --color-ink: #16351f;
+  --color-muted: #465c4c;
+  --color-leaf: #1e6b37;
+  --color-frame: #f6ce46;
+  --color-surface: #ffffff;
+  --color-soft: #f0f5e7;
+  --color-soft-active: #ddebcb;
+  --color-note: #f3f8ea;
+  --color-line: #c7d4bc;
+  --color-field: #879a88;
+  --color-danger: #a8241b;
+  --color-heart: #c2322a;
+
+  --radius-card: 22px;
+  --radius-box: 14px;
+  --radius-button: 9px;
+}
+
+/* Inline, because next/font sets its variable on <html> rather than in this file. */
+@theme inline {
+  --default-font-family: var(--font-anek-bangla), "Noto Sans Bengali", sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+/* Near-zero rather than none, so code waiting for transitionend still runs. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
