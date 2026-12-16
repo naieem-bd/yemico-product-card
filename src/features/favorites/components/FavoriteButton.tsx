@@ -19,7 +19,7 @@ export function FavoriteButton({ productId, productName }: FavoriteButtonProps) 
       label={favorite ? `Remove ${productName} from favorites` : `Add ${productName} to favorites`}
       aria-pressed={favorite}
       onClick={() => toggle(productId)}
-      className="bg-surface aria-pressed:text-heart"
+      className="bg-surface hover:bg-soft active:bg-soft-active aria-pressed:text-heart"
     >
       <HeartIcon filled={favorite} />
     </IconButton>

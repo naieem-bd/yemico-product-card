@@ -13,7 +13,8 @@ type QuantityStepperProps = {
 };
 
 // aria-disabled rather than disabled: a button that disables itself while pressed loses focus.
-const stepClass = "text-leaf aria-disabled:cursor-default aria-disabled:opacity-35";
+const stepClass =
+  "rounded-xl text-leaf not-aria-disabled:hover:bg-soft-active not-aria-disabled:active:bg-line aria-disabled:cursor-default aria-disabled:opacity-35";
 
 export function QuantityStepper({
   value,

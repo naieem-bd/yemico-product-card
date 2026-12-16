@@ -126,7 +126,7 @@ export function Checkout({ products, buyNow }: CheckoutProps) {
     <main className="mx-auto w-full max-w-[960px] px-[clamp(16px,4vw,40px)] pb-10">
       <Link
         href="/"
-        className="inline-flex min-h-11 items-center font-semibold text-leaf underline underline-offset-4"
+        className="inline-flex min-h-11 items-center font-semibold text-leaf underline underline-offset-4 hover:decoration-2 active:decoration-[3px]"
       >
         Back to products
       </Link>

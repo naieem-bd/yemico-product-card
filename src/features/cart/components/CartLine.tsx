@@ -45,7 +45,7 @@ export function CartLine({ line: { product, quantity, total }, onRemove }: CartL
               onRemove(event.currentTarget.closest("li"));
               remove(id);
             }}
-            className="min-h-11 px-1 font-semibold text-danger underline underline-offset-4"
+            className="min-h-11 px-1 font-semibold text-danger underline underline-offset-4 hover:decoration-2 active:decoration-[3px]"
           >
             Remove
           </button>

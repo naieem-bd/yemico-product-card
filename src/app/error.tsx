@@ -11,7 +11,7 @@ export default function ErrorPage({ retry }: { retry: () => void }) {
         <button
           type="button"
           onClick={() => retry()}
-          className="min-h-[42px] w-full rounded-button bg-leaf text-lg font-bold text-surface"
+          className="min-h-[42px] w-full rounded-button bg-leaf text-lg font-bold text-surface hover:bg-leaf-hover active:bg-leaf-pressed"
         >
           Try again
         </button>

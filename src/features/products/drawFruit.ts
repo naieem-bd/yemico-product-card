@@ -8,7 +8,7 @@ type FruitPiece = {
   topPath: string;
 };
 
-export type FruitDrawing = {
+type FruitDrawing = {
   /** From back to front, so the closest piece is painted last. */
   pieces: FruitPiece[];
   stemPath: string;

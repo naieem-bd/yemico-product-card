@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { getProductById, getProducts } from "@/features/products/api";
+import { getProducts } from "@/features/products/api";
 import bundledProducts from "../../../data/products.json";
 
 const API_URL = "https://api.example.com/products?key=secret";
@@ -88,17 +88,5 @@ describe("getProducts", () => {
     fetchMock.mockResolvedValue(Response.json([{ id: "private-body" }]));
 
     await expectFallbackWithWarning("the API response does not match the product schema");
-  });
-});
-
-describe("getProductById", () => {
-  beforeEach(() => vi.stubEnv("PRODUCTS_API_URL", undefined));
-
-  it("returns the product with a known id", async () => {
-    expect(await getProductById("tomato")).toMatchObject({ id: "tomato", pricePerKg: 80 });
-  });
-
-  it("returns undefined for an unknown id", async () => {
-    expect(await getProductById("durian")).toBeUndefined();
   });
 });

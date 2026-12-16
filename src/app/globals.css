@@ -15,6 +15,11 @@
   --color-danger: #a8241b;
   --color-heart: #c2322a;
 
+  /* Hovered and pressed. */
+  --color-leaf-hover: color-mix(in srgb, var(--color-leaf), var(--color-ink) 40%);
+  --color-leaf-pressed: color-mix(in srgb, var(--color-leaf), var(--color-ink) 80%);
+  --color-line-pressed: color-mix(in srgb, var(--color-line), var(--color-ink) 12%);
+
   --radius-card: 22px;
   --radius-box: 14px;
   --radius-button: 9px;
@@ -31,6 +36,13 @@
     color: var(--color-ink);
     font-size: 16px;
     line-height: 1.45;
+  }
+
+  a,
+  button {
+    transition:
+      color 150ms,
+      background-color 150ms;
   }
 
   button:not(:disabled) {

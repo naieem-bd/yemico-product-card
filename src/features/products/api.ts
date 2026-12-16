@@ -58,8 +58,3 @@ export const getProducts = cache(async (): Promise<Product[]> => {
   console.warn(`Using the bundled products: ${result.problem}.`);
   return bundledProducts;
 });
-
-export async function getProductById(id: string): Promise<Product | undefined> {
-  const products = await getProducts();
-  return products.find((product) => product.id === id);
-}

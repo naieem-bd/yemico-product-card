@@ -21,7 +21,7 @@ export function CartButton({ products }: { products: CartProduct[] }) {
           event.currentTarget.focus();
           openDrawer();
         }}
-        className="relative flex min-h-[34px] items-center gap-2 rounded-button bg-surface px-3 font-semibold before:absolute before:inset-x-0 before:-inset-y-[5px]"
+        className="relative flex min-h-[34px] items-center gap-2 rounded-button bg-surface px-3 font-semibold before:absolute before:inset-x-0 before:-inset-y-[5px] hover:bg-soft-active active:bg-line"
       >
         <CartIcon />
         <span>Cart</span>
