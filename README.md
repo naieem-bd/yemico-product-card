@@ -3,14 +3,15 @@
 A small shop demo built around one reusable product card for fresh produce. It will grow to include a
 cart and a demo checkout. No real orders are taken.
 
-So far the project has its foundation: the design tokens, the header, the error pages and the quality
-checks.
+So far the project has its foundation (design tokens, header, error pages and quality checks) and its
+product data. The home page shows the products as a plain list until the cards are built.
 
 ## Stack
 
 - Next.js 16 (App Router) and React 19
 - TypeScript 6 in strict mode
 - Tailwind CSS 4
+- Zod 4 for validation
 - ESLint 9 and Prettier
 - Vitest and Testing Library
 
@@ -26,6 +27,29 @@ npm run dev
 Then open http://localhost:3000.
 
 The first build downloads the Anek Bangla font from Google Fonts, so it needs an internet connection.
+
+## Product data
+
+`getProducts()` and `getProductById()` in `src/features/products/api.ts` are the only way to read
+products, and they run on the server only. They work like this:
+
+1. If `PRODUCTS_API_URL` is set, fetch it. The API has 5 seconds to answer, and its response is cached
+   for an hour under the tag `products`.
+2. Validate the response with Zod. The TypeScript types come from the same schema.
+3. If the address is invalid, the request fails or the data is not valid, log one short warning and use
+   `data/products.json` instead. The next refresh tries the API again.
+
+If the variable is not set, the site uses `data/products.json` directly. The home page is static and
+refreshes at most once an hour (ISR). Prices are whole taka.
+
+### Environment variable
+
+| Variable           | Required | What it does                                                        |
+| ------------------ | -------- | ------------------------------------------------------------------- |
+| `PRODUCTS_API_URL` | No       | The http(s) address of a JSON list shaped like `data/products.json` |
+
+To set it locally, copy `.env.example` to `.env.local`. Set it before `npm run build`, because the home
+page is first generated during the build.
 
 ## Scripts
 

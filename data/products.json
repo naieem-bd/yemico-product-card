@@ -1,0 +1,67 @@
+[
+  {
+    "id": "gooseberry",
+    "name": "Gooseberry",
+    "pricePerKg": 120,
+    "rating": 4.8,
+    "organic": true,
+    "serialNumber": "00117",
+    "listedAt": "2024-06-05T16:06:00+06:00",
+    "origin": "Dhaka, Bangladesh",
+    "quality": "Organic. Good fruit is firm, smooth and pale green, with no soft spots.",
+    "prepare": "Rinse, then slice the flesh off the stone. Eat with a pinch of salt, or use it for pickle or juice.",
+    "producer": "The producer’s name, farm and story go here once Yemico supplies them."
+  },
+  {
+    "id": "orange",
+    "name": "Orange",
+    "pricePerKg": 220,
+    "rating": 4.6,
+    "organic": false,
+    "serialNumber": "00118",
+    "listedAt": "2024-06-05T16:20:00+06:00",
+    "origin": "Sylhet, Bangladesh",
+    "quality": "Good fruit feels heavy for its size, with firm, unbroken skin.",
+    "prepare": "Peel and eat fresh, or squeeze for juice. Chill first for a sweeter taste.",
+    "producer": "The producer’s name, farm and story go here once Yemico supplies them."
+  },
+  {
+    "id": "tomato",
+    "name": "Tomato",
+    "pricePerKg": 80,
+    "rating": 4.7,
+    "organic": true,
+    "serialNumber": "00119",
+    "listedAt": "2024-06-05T16:35:00+06:00",
+    "origin": "Bogura, Bangladesh",
+    "quality": "Organic. Good fruit is evenly red and gives slightly when pressed.",
+    "prepare": "Rinse and slice for salad, or cook down with onion for curry.",
+    "producer": "The producer’s name, farm and story go here once Yemico supplies them."
+  },
+  {
+    "id": "pomegranate",
+    "name": "Pomegranate",
+    "pricePerKg": 350,
+    "rating": 4.5,
+    "organic": false,
+    "serialNumber": "00120",
+    "listedAt": "2024-06-05T16:50:00+06:00",
+    "origin": "Rajshahi, Bangladesh",
+    "quality": "Good fruit feels heavy, with firm, tight skin and no soft patches.",
+    "prepare": "Cut in half and tap out the seeds. Eat them fresh, or press for juice.",
+    "producer": "The producer’s name, farm and story go here once Yemico supplies them."
+  },
+  {
+    "id": "watermelon",
+    "name": "Watermelon",
+    "pricePerKg": 60,
+    "rating": 4.9,
+    "organic": true,
+    "serialNumber": "00121",
+    "listedAt": "2024-06-05T17:05:00+06:00",
+    "origin": "Barishal, Bangladesh",
+    "quality": "Organic. A ripe one feels heavy and has a creamy yellow patch underneath.",
+    "prepare": "Wash the rind, chill, then cut into wedges. Blend leftovers for juice.",
+    "producer": "The producer’s name, farm and story go here once Yemico supplies them."
+  }
+]
