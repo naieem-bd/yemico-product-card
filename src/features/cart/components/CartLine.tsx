@@ -1,7 +1,7 @@
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import type { CartLine as CartLineData } from "@/features/cart/cart";
 import { useCartStore } from "@/features/cart/store";
-import { getFruitStyle } from "@/features/products/fruitStyles";
+import { FruitIcon } from "@/features/products/components/FruitIcon";
 import { MAX_QUANTITY, MIN_QUANTITY } from "@/lib/constants";
 import { formatTaka } from "@/lib/money";
 
@@ -19,10 +19,7 @@ export function CartLine({ line: { product, quantity, total }, onRemove }: CartL
   return (
     <li aria-label={name} tabIndex={-1} className="flex gap-3">
       <div className="grid size-[72px] flex-none place-items-center rounded-box bg-frame">
-        <svg width="54" height="54" viewBox="0 0 56 56" aria-hidden="true">
-          <circle cx="28" cy="31" r="21" fill={getFruitStyle(id).mid} />
-          <path d="M28 12C27 6 33 3 42 4c-1 7-7 10-14 8z" fill="#2F7F3E" />
-        </svg>
+        <FruitIcon productId={id} size={54} />
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex justify-between gap-2 text-lg leading-tight font-bold">

@@ -95,3 +95,14 @@ it("keeps working when storage is full or blocked", () => {
   useCartStore.getState().remove("orange");
   expect(quantities()).toEqual({});
 });
+
+it("clears every product, also in localStorage", async () => {
+  useCartStore.getState().add("orange", 2);
+  useCartStore.getState().add("tomato", 1);
+
+  useCartStore.getState().clear();
+  expect(quantities()).toEqual({});
+
+  await reload();
+  expect(quantities()).toEqual({});
+});

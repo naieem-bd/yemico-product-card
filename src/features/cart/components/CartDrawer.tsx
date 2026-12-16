@@ -52,8 +52,7 @@ export function CartDrawer({ products }: { products: CartProduct[] }) {
                   <dd className="text-[28px] leading-[1.45]">{formatTaka(total)}</dd>
                 </div>
               </dl>
-              {/* No prefetch while the checkout page does not exist yet. */}
-              <WideLink href="/checkout" prefetch={false} onClick={closeDrawer}>
+              <WideLink href="/checkout" onClick={closeDrawer}>
                 Go to checkout
               </WideLink>
             </div>

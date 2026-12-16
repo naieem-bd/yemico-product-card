@@ -7,7 +7,7 @@ import {
   removeProduct,
   setProductQuantity,
 } from "@/features/cart/cart";
-import { MAX_QUANTITY, MIN_QUANTITY, PRODUCT_ID_PATTERN } from "@/lib/constants";
+import { productIdSchema, quantitySchema } from "@/features/cart/schema";
 import { safeStorage } from "@/lib/safeStorage";
 
 type CartState = {
@@ -17,15 +17,13 @@ type CartState = {
   add: (productId: string, quantity: number) => void;
   setQuantity: (productId: string, quantity: number) => void;
   remove: (productId: string) => void;
+  clear: () => void;
   openDrawer: () => void;
   closeDrawer: () => void;
 };
 
 const savedCartSchema = z.object({ quantities: z.record(z.string(), z.unknown()) });
-const entrySchema = z.tuple([
-  z.string().check(z.regex(PRODUCT_ID_PATTERN)),
-  z.int().check(z.gte(MIN_QUANTITY), z.lte(MAX_QUANTITY)),
-]);
+const entrySchema = z.tuple([productIdSchema, quantitySchema]);
 
 /** Keeps the valid entries of whatever was in localStorage. */
 function readQuantities(saved: unknown): Quantities {
@@ -55,6 +53,7 @@ export const useCartStore = create<CartState>()(
         })),
       remove: (productId) =>
         set(({ quantities }) => ({ quantities: removeProduct(quantities, productId) })),
+      clear: () => set({ quantities: {} }),
       openDrawer: () => set({ drawerOpen: true }),
       closeDrawer: () => set({ drawerOpen: false }),
     }),
