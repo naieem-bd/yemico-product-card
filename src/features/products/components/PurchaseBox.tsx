@@ -1,7 +1,7 @@
 "use client";
 
 import { type MouseEvent, useState } from "react";
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { getQuantity } from "@/features/cart/cart";
 import { cartOpenerProps } from "@/features/cart/loadCartDrawer";
@@ -69,10 +69,15 @@ export function PurchaseBox({ productId, productName, pricePerKg }: PurchaseBoxP
         >
           {cartText}
         </Button>
-        {/* The checkout gives this button its behavior. */}
-        <Button variant="secondary" aria-label={`Buy now, ${productName}`}>
+        {/* No prefetch, or every change of the quantity would request another page. */}
+        <ButtonLink
+          variant="secondary"
+          href={`/checkout?product=${productId}&quantity=${quantity}`}
+          prefetch={false}
+          aria-label={`Buy now, ${productName}`}
+        >
           Buy now
-        </Button>
+        </ButtonLink>
       </div>
     </div>
   );

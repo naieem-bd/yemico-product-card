@@ -116,3 +116,12 @@ export function BasketIcon() {
     </Icon>
   );
 }
+
+export function CheckIcon() {
+  return (
+    <Icon width="48" height="48" viewBox="0 0 60 60" strokeWidth="4.5" className="text-surface">
+      <circle cx="30" cy="30" r="30" stroke="none" className="fill-leaf" />
+      <path d="m18 31 8.5 8.5L43 22" />
+    </Icon>
+  );
+}

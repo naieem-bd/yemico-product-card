@@ -1,10 +1,7 @@
 # Yemico product card
 
-A small shop demo built around one reusable product card for fresh produce, with a cart and favorites.
-A demo checkout comes next. No real orders are taken.
-
-The home page shows five product cards. "Buy now" does nothing yet, and "Go to checkout" in the cart leads
-to the "Page not found" page until the checkout exists.
+A small shop demo built around one reusable product card for fresh produce, with a cart, favorites and a
+checkout. No real orders are taken.
 
 ## Stack
 
@@ -65,6 +62,37 @@ everything still works until the page is closed. Open tabs do not update each ot
 
 The calculations are plain functions in `src/features/cart/cart.ts`. The drawer uses the native `<dialog>`
 element, and its code is downloaded only when someone is about to open it.
+
+## Checkout
+
+There are two ways to order, and both use the page `/checkout`:
+
+- "Go to checkout" in the cart orders the whole cart. The order follows the cart if it changes in the drawer.
+- "Buy now" on a card opens `/checkout?product=orange&quantity=2`. It orders only that product and never
+  changes the cart. If the link is not valid, the page is empty. It does not fall back to the cart.
+
+What happens after "Place order":
+
+1. The browser checks the form with the Zod schema in `src/features/checkout/schema.ts`.
+2. It sends the delivery details, product ids, quantities and the total on the screen to the Server Action
+   `placeOrder`. A request that also contains a price is rejected.
+3. The server checks everything again with the same schema and calculates the total from `getProducts()`.
+4. If that is not the total on the screen, the order is not placed. The page gets the current prices, shows
+   the new total and keeps the form, so the customer can confirm.
+5. Otherwise the products, quantities, total and order type go into `sessionStorage` for
+   `/checkout/success`, which survives a refresh. A cart order empties the cart. The checkout leaves the
+   browser history, so the Back button cannot send the order again.
+
+### What makes it a demo
+
+- Orders are not saved or sent to anyone, and nothing is delivered or charged.
+- The delivery details are only checked. They are never stored, logged or returned. `next.config.ts` turns
+  off the logging of Server Actions, because `next dev` would print them in the terminal.
+- Cash on delivery is the only way to pay.
+- There are no accounts, emails or limits on the number of requests.
+
+A real shop would save the order at the end of `placeOrder` in `src/features/checkout/actions.ts`, with a
+key that makes sure that the same order is saved only once.
 
 ## Product data
 

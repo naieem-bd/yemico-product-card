@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { safeStorage } from "@/lib/safeStorage";
+import { safeSessionStorage, safeStorage } from "@/lib/safeStorage";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -31,4 +31,13 @@ it("acts like an empty storage when localStorage is missing, as on the server", 
 
   expect(safeStorage.getItem("key")).toBeNull();
   expect(() => safeStorage.setItem("key", "value")).not.toThrow();
+});
+
+it("offers the same for sessionStorage", () => {
+  safeSessionStorage.setItem("key", "value");
+  expect(sessionStorage.getItem("key")).toBe("value");
+  expect(localStorage.getItem("key")).toBeNull();
+
+  vi.stubGlobal("sessionStorage", undefined);
+  expect(safeSessionStorage.getItem("key")).toBeNull();
 });

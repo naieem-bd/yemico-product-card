@@ -27,10 +27,10 @@ it("shows the product details on the card", () => {
     "Origin",
     "Prepare",
     "Add to cart, Gooseberry",
-    "Buy now, Gooseberry",
   ]) {
     expect(card.getByRole("button", { name })).toBeInTheDocument();
   }
+  expect(card.getByRole("link", { name: "Buy now, Gooseberry" })).toBeInTheDocument();
 });
 
 it("shows the Organic label only on organic products", () => {
